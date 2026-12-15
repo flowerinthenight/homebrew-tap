@@ -6,32 +6,32 @@ cask "jnh" do
     end
   end
 
-  version "0.63.0"
+  version "0.64.0"
 
   on_macos do
     on_arm do
-      sha256 "7b1f2458721de9a0b746fada4b27ab7d38467f0c6ad2b30404c1bebe097cdf56"
-      url "https://storage.googleapis.com/jennah-cli-dist/cli/jnh-v#{version}/jnh-v#{version}-darwin-arm64.tar.gz"
+      sha256 "e0639a968656a37590cd90d3faa1d4afb11f157d1c5150e9ac0d23293eb713f0"
+      url "https://github.com/alphauslabs/jennah/releases/download/jnh-v#{version}/jnh-v#{version}-darwin-arm64.tar.gz"
     end
     on_intel do
-      sha256 "b0b25093c8b0fcaf59d76ce51cde1061e57a287335cc9f0978f6042b322aac91"
-      url "https://storage.googleapis.com/jennah-cli-dist/cli/jnh-v#{version}/jnh-v#{version}-darwin-amd64.tar.gz"
+      sha256 "425828ea02a315ed519772a21a187490c7becdc698557ef8c257fcff72d14ad0"
+      url "https://github.com/alphauslabs/jennah/releases/download/jnh-v#{version}/jnh-v#{version}-darwin-amd64.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      sha256 "de9b8a7b63abb6b33bf09d9988f45eca7c98bd5447d2e491c9ad7f00f99e46bf"
-      url "https://storage.googleapis.com/jennah-cli-dist/cli/jnh-v#{version}/jnh-v#{version}-linux-arm64.tar.gz"
+      sha256 "c726cc9242612fec58953e12d9492bb449ec943c1fca9d0f06bf8a26b6440fa0"
+      url "https://github.com/alphauslabs/jennah/releases/download/jnh-v#{version}/jnh-v#{version}-linux-arm64.tar.gz"
     end
     on_intel do
-      sha256 "26a9c956aee3834a7765cbe3d414735d42cec7822b721ebe512315922b15996f"
-      url "https://storage.googleapis.com/jennah-cli-dist/cli/jnh-v#{version}/jnh-v#{version}-linux-amd64.tar.gz"
+      sha256 "cb5b80e718e27ca0939f72543db6561429dab1c25e6b373fef489adf765afc44"
+      url "https://github.com/alphauslabs/jennah/releases/download/jnh-v#{version}/jnh-v#{version}-linux-amd64.tar.gz"
     end
   end
 
   name "jnh"
   desc "Command-line client for Jennah."
-  homepage "https://getjennah.alphaus.cloud/docs/"
+  homepage "https://github.com/alphauslabs/jennah"
 
   livecheck do
     skip "Auto-generated on release."
