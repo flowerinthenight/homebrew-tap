@@ -5,31 +5,38 @@
 class GSshCmd < Formula
   desc "A simple wrapper to [ssh -t cmd] for AutoScaling Groups."
   homepage "https://github.com/flowerinthenight/g-ssh-cmd"
-  version "0.5.0"
+  version "0.5.1"
 
   on_macos do
-    url "https://github.com/flowerinthenight/g-ssh-cmd/releases/download/v0.5.0/g-ssh-cmd_0.5.0_darwin_amd64.tar.gz"
-    sha256 "bbd85b0c5edcc0dc1db12251c52dd6b6a83c8d28d842fa060075a1396ea1c39d"
+    if Hardware::CPU.intel?
+      url "https://github.com/flowerinthenight/g-ssh-cmd/releases/download/v0.5.1/g-ssh-cmd_0.5.1_darwin_amd64.tar.gz"
+      sha256 "f3bd32022b2bbeb14678f0695db56ce6ae47d353cd7079555e87ebdd56e1246d"
 
-    define_method(:install) do
-      bin.install "g-ssh-cmd"
+      define_method(:install) do
+        bin.install "g-ssh-cmd"
+      end
     end
-
     if Hardware::CPU.arm?
-      def caveats
-        <<~EOS
-          The darwin_arm64 architecture is not supported for the GSshCmd
-          formula at this time. The darwin_amd64 binary may work in compatibility
-          mode, but it might not be fully supported.
-        EOS
+      url "https://github.com/flowerinthenight/g-ssh-cmd/releases/download/v0.5.1/g-ssh-cmd_0.5.1_darwin_arm64.tar.gz"
+      sha256 "5a3ab068a9e34d56bede9ce609a17bb7b29522f7291553f50bcd65406c280654"
+
+      define_method(:install) do
+        bin.install "g-ssh-cmd"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/flowerinthenight/g-ssh-cmd/releases/download/v0.5.0/g-ssh-cmd_0.5.0_linux_amd64.tar.gz"
-      sha256 "2884e88b5d084ca595db0332a9e9a168df557c436a708666a90a004cdc641234"
+      url "https://github.com/flowerinthenight/g-ssh-cmd/releases/download/v0.5.1/g-ssh-cmd_0.5.1_linux_amd64.tar.gz"
+      sha256 "cd6d660ba4e5e13c7549009fef42f8f5980f1bfc009c2828208bb92d687fc2d9"
+      define_method(:install) do
+        bin.install "g-ssh-cmd"
+      end
+    end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/flowerinthenight/g-ssh-cmd/releases/download/v0.5.1/g-ssh-cmd_0.5.1_linux_arm64.tar.gz"
+      sha256 "7c77cbe994de9b5a6d9fae42b4095d29574179355e23b287bfc9d53af34fcae8"
       define_method(:install) do
         bin.install "g-ssh-cmd"
       end
