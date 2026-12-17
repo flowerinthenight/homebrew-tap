@@ -5,31 +5,38 @@
 class Kubepfm < Formula
   desc "A simple port-forward wrapper tool for multiple pods/deployments/services."
   homepage "https://github.com/flowerinthenight/kubepfm"
-  version "1.7.4"
+  version "1.7.5"
 
   on_macos do
-    url "https://github.com/flowerinthenight/kubepfm/releases/download/v1.7.4/kubepfm_1.7.4_darwin_amd64.tar.gz"
-    sha256 "a6190b608838ff76d2bb680c338a02e8ec7695b75d1ee6cd3a033cc088b3db41"
+    if Hardware::CPU.intel?
+      url "https://github.com/flowerinthenight/kubepfm/releases/download/v1.7.5/kubepfm_1.7.5_darwin_amd64.tar.gz"
+      sha256 "01eb779bfa0d814c83a3cbbb91f9a716ec2e79f16a65334c70e2ba9b6902b8e2"
 
-    define_method(:install) do
-      bin.install "kubepfm"
+      define_method(:install) do
+        bin.install "kubepfm"
+      end
     end
-
     if Hardware::CPU.arm?
-      def caveats
-        <<~EOS
-          The darwin_arm64 architecture is not supported for the Kubepfm
-          formula at this time. The darwin_amd64 binary may work in compatibility
-          mode, but it might not be fully supported.
-        EOS
+      url "https://github.com/flowerinthenight/kubepfm/releases/download/v1.7.5/kubepfm_1.7.5_darwin_arm64.tar.gz"
+      sha256 "d4f58b9f243af01aaa40aa0af95ca7e576bf67d229e3a5415ee4a9151689b6c5"
+
+      define_method(:install) do
+        bin.install "kubepfm"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/flowerinthenight/kubepfm/releases/download/v1.7.4/kubepfm_1.7.4_linux_amd64.tar.gz"
-      sha256 "da3e32b7fc6bd290df80769c3fa983048fe7b46c7dd5ed6c575d53cc56621850"
+      url "https://github.com/flowerinthenight/kubepfm/releases/download/v1.7.5/kubepfm_1.7.5_linux_amd64.tar.gz"
+      sha256 "45f0e53093941a1eb21236134210fbb5daa96c2790e0c6510096d279a2e33d76"
+      define_method(:install) do
+        bin.install "kubepfm"
+      end
+    end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/flowerinthenight/kubepfm/releases/download/v1.7.5/kubepfm_1.7.5_linux_arm64.tar.gz"
+      sha256 "106a89626333e69d6e02afca4d821614a88fe171fd8b146e1163e9b6d23aefc5"
       define_method(:install) do
         bin.install "kubepfm"
       end
