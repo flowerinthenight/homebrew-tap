@@ -6,25 +6,25 @@ cask "jnh" do
     end
   end
 
-  version "0.70.0"
+  version "0.71.0"
 
   on_macos do
     on_arm do
-      sha256 "aa062838727daea1019c00eceae6205638e2847aa4da082fade79ddd266bbddc"
+      sha256 "595a1af64ce2074fb658e21498957a28be77437f311a5a10536001d591168e46"
       url "https://github.com/alphauslabs/jennah/releases/download/jnh-v#{version}/jnh-v#{version}-darwin-arm64.tar.gz"
     end
     on_intel do
-      sha256 "69863da39c85bc7764a13d463e83ec2f0f1892ee0500723c86016214e550e9dc"
+      sha256 "361d44fb6a54ed1fa818d8d5cac20dbffe798df2693a86f12c20a9ac81b27ca3"
       url "https://github.com/alphauslabs/jennah/releases/download/jnh-v#{version}/jnh-v#{version}-darwin-amd64.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      sha256 "7c78ce1c9019dbcde22b954e07d7c3c2f6eea05d42c650101c65a4a144f5aa5c"
+      sha256 "f63fc2b9af412c885e1c31917ec5fd51ca1fecdeb5d72219e227ea6becbd3661"
       url "https://github.com/alphauslabs/jennah/releases/download/jnh-v#{version}/jnh-v#{version}-linux-arm64.tar.gz"
     end
     on_intel do
-      sha256 "5e67aa83803c06c1a1617acd2931ac543db33110cf1675ad062663e8c21f4422"
+      sha256 "2870a3fab1d1c365bcc47b88b7a9f5d83f8aa5ec7dcd7447ffd4b4dac6f8fce3"
       url "https://github.com/alphauslabs/jennah/releases/download/jnh-v#{version}/jnh-v#{version}-linux-amd64.tar.gz"
     end
   end
